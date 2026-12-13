@@ -11,6 +11,14 @@ ENTRY_LINE = (
     "and I'm still finding mysterious aches with no corresponding parts, 2 stars.\n"
 )
 
+# Validate ENTRY_LINE: must be 1-200 characters of non-blank UTF-8 text
+if not isinstance(ENTRY_LINE, str):
+    raise ValueError("ENTRY_LINE must be a string")
+if len(ENTRY_LINE) < 1 or len(ENTRY_LINE) > 200:
+    raise ValueError("ENTRY_LINE must be 1-200 characters")
+if not ENTRY_LINE.strip():
+    raise ValueError("ENTRY_LINE must be non-blank text")
+
 OUTPUT_DIR_ENV = "MAKEFUN_OUTPUT_DIR"
 DEFAULT_OUTPUT_DIR = "/output"
 
